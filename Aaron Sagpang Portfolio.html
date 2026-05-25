@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaron Sagpang portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Styling & Reset */
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #141418;
+            --bg-card: #1c1c24;
+            --accent-neon: #00e5ff;
+            --accent-purple: #9d4edd;
+            --text-main: #f5f5f7;
+            --text-muted: #94a3b8;
+            --card-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Utility Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-neon));
+            color: #000;
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 229, 255, 0.3);
+        }
+
+        section {
+            padding: 8rem 0;
+        }
+
+        .section-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation Grid Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1.5rem 0;
+        }
+
+        header .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--accent-neon);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-neon);
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 80% 20%, rgba(157, 77, 221, 0.15), transparent 40%),
+                        radial-gradient(circle at 10% 80%, rgba(0, 229, 255, 0.1), transparent 45%);
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Syncopate', sans-serif;
+            color: var(--accent-neon);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        /* Mindset & Philosophy Section */
+        #philosophy {
+            background-color: var(--bg-secondary);
+            position: relative;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            color: var(--accent-neon);
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-tag {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent-neon);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .quote-box {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .quote-box::before {
+            content: "“";
+            position: absolute;
+            left: 0;
+            top: -2rem;
+            font-size: 6rem;
+            font-family: serif;
+            color: var(--accent-purple);
+            line-height: 1;
+            opacity: 0.6;
+        }
+
+        .philosophy-quote {
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        /* Portfolio / Work Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .work-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .card-thumbnail {
+            width: 100%;
+            height: 210px;
+            background-color: #2a2a35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Generic video graphic icon background */
+        .card-thumbnail::before {
+            content: "\f03d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 3.5rem;
+            color: rgba(255,255,255,0.03);
+            position: absolute;
+        }
+
+        .platform-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .badge-youtube { background-color: #ff0000; color: #fff; }
+        .badge-facebook { background-color: #1877f2; color: #fff; }
+
+        .card-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            min-height: 2.8rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-btn {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        .work-card:hover .card-btn {
+            background: var(--accent-neon);
+            color: #000;
+            border-color: var(--accent-neon);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background-color: var(--bg-secondary);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 5rem 0; }
+            header nav { display: none; } /* Mobile basic fallback template */
+            .hero-content h1 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">AARON<span>S.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#philosophy">Philosophy</a></li>
+                    <li><a href="#portfolio">Showcase</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-subtitle">Video Editor & Creative Concept Specialist</span>
+                <h1>Aaron Sagpang portfolio</h1>
+                <p class="hero-desc">Transforming raw footage into high-impact visual narratives. Review my selective conceptual layouts, travel documentaries, and short-form video edits optimized for immediate client application.</p>
+                <div class="hero-cta">
+                    <a href="#portfolio" class="btn"><i class="fa-solid fa-clapperboard"></i> View Showreel & Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy">
+        <div class="container">
+            <div class="philosophy-grid">
+                
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Primary Stack</h3>
+                    <span class="tool-tag">CapCut Pro</span>
+                    <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem;">Leveraging high-fidelity tracking, custom asset integration, and advanced desktop layering tools.</p>
+                </div>
+
+                <div class="quote-box">
+                    <p class="philosophy-quote">
+                        "The result of your work doesn't base on the tools that you are using, it's the talent and skill that makes it amazing."
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Video Projects</h2>
+            <div class="portfolio-grid">
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #1e1b4b, #311042);">
+                        <span class="platform-badge badge-youtube">YouTube</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Baguio Vlog - 1st Solo Trip (Cinematic Travel)</h3>
+                        <a href="https://youtu.be/EtBkMbDtEIA" target="_blank" class="btn card-btn"><i class="fa-solid fa-play"></i> Watch Video</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #022c22, #064e3b);">
+                        <span class="platform-badge badge-youtube">YouTube</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">La Union + Aw Asen Falls 2026 (Cinematic Short)</h3>
+                        <a href="https://youtu.be/D6NJeTQRuFw" target="_blank" class="btn card-btn"><i class="fa-solid fa-play"></i> Watch Video</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <span class="platform-badge badge-facebook">Facebook</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Video Edit 1</h3>
+                        <a href="https://www.facebook.com/share/v/1FibKmXzE9/" target="_blank" class="btn card-btn"><i class="fa-solid fa-external-link"></i> Open Link</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <span class="platform-badge badge-facebook">Facebook</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Video Edit 2</h3>
+                        <a href="https://www.facebook.com/share/v/1DjXrDP3bZ/" target="_blank" class="btn card-btn"><i class="fa-solid fa-external-link"></i> Open Link</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <span class="platform-badge badge-facebook">Facebook</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Video Edit 3</h3>
+                        <a href="https://www.facebook.com/share/v/18aftEz93n/" target="_blank" class="btn card-btn"><i class="fa-solid fa-external-link"></i> Open Link</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <span class="platform-badge badge-facebook">Facebook</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Video Edit 4</h3>
+                        <a href="https://www.facebook.com/share/v/18mPNefkXQ/" target="_blank" class="btn card-btn"><i class="fa-solid fa-external-link"></i> Open Link</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <span class="platform-badge badge-facebook">Facebook</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Video Edit 5</h3>
+                        <a href="https://www.facebook.com/share/v/1Gx5Ve28XH/" target="_blank" class="btn card-btn"><i class="fa-solid fa-external-link"></i> Open Link</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <span class="platform-badge badge-facebook">Facebook</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Video Edit 6</h3>
+                        <a href="https://www.facebook.com/share/v/18XjHzyZUN/" target="_blank" class="btn card-btn"><i class="fa-solid fa-external-link"></i> Open Link</a>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="card-thumbnail" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <span class="platform-badge badge-facebook">Facebook</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Video Edit 7</h3>
+                        <a href="https://www.facebook.com/share/v/17uEYvQPRn/" target="_blank" class="btn card-btn"><i class="fa-solid fa-external-link"></i> Open Link</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Aaron Sagpang. All Rights Reserved. Video Editor Portfolio Assets.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
